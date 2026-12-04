@@ -19,6 +19,7 @@ FAIL: p95 latency 25042 ms exceeds budget 15000 ms
 ## Install
 
 ```
+pip install flowcast-ai   # the command and the import are both `flowcast`
 pip install -e .          # from a clone
 pip install -e ".[dev]"   # plus pytest
 ```
@@ -34,7 +35,7 @@ flowcast calibrate workflow.yaml flowcast-trace.jsonl -o workflow.yaml   # 3. me
 flowcast workflow.yaml --volume 100000
 ```
 
-**1. `flowcast scan`** reads Python source (a file or a directory) and drafts the spec: which models are called, which calls are in loops, branches, `asyncio.gather` or retries, and how many tokens the prompt templates hold. Helper functions are followed by name, across files. Loop counts such as `range(3)` or a literal list are exact. What code can't tell you is marked under each step's `estimated`: output length, tool latency, branch odds, data-dependent loop counts, failure rate. Prompt tokens are a floor when the prompt has `{placeholders}`; install `flowcast[tokens]` for exact counts of the template text.
+**1. `flowcast scan`** reads Python source (a file or a directory) and drafts the spec: which models are called, which calls are in loops, branches, `asyncio.gather` or retries, and how many tokens the prompt templates hold. Helper functions are followed by name, across files. Loop counts such as `range(3)` or a literal list are exact. What code can't tell you is marked under each step's `estimated`: output length, tool latency, branch odds, data-dependent loop counts, failure rate. Prompt tokens are a floor when the prompt has `{placeholders}`; install `flowcast-ai[tokens]` for exact counts of the template text.
 
 **2. `flowcast.trace`** records real runs as JSONL spans.
 
