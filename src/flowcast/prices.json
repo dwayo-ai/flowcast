@@ -1,0 +1,11 @@
+{
+  "_note": "Illustrative defaults only. Provider prices and speeds change often: verify against the provider's pricing page and override with --prices. Prices are USD per 1M tokens; ttft_ms is time to first token; tps is output tokens per second.",
+  "_as_of": "2026-12-05",
+  "models": {
+    "gpt-4o":            { "input": 2.50, "output": 10.00, "ttft_ms": 500, "tps": 80 },
+    "gpt-4o-mini":       { "input": 0.15, "output": 0.60,  "ttft_ms": 350, "tps": 110 },
+    "claude-sonnet":     { "input": 3.00, "output": 15.00, "ttft_ms": 600, "tps": 70 },
+    "claude-haiku":      { "input": 0.80, "output": 4.00,  "ttft_ms": 400, "tps": 120 },
+    "gemini-flash":      { "input": 0.10, "output": 0.40,  "ttft_ms": 300, "tps": 150 }
+  }
+}

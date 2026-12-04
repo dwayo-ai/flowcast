@@ -1,0 +1,51 @@
+name: support-agent
+steps:
+  - type: llm
+    name: classify-intent
+    model: gpt-4o-mini
+    input_tokens: 600
+    output_tokens: 20
+
+  - type: parallel
+    name: gather-context
+    steps:
+      - type: tool
+        name: crm-lookup
+        latency_ms: 350
+      - type: tool
+        name: vector-search
+        latency_ms: 180
+        cost_usd: 0.0002
+
+  - type: branch
+    name: route
+    options:
+      - p: 0.7
+        type: llm
+        name: answer-direct
+        model: claude-sonnet
+        input_tokens: 3500
+        output_tokens: 300
+        retries: 1
+        failure_rate: 0.03
+      - p: 0.3
+        type: loop
+        name: agent-loop
+        iterations: { min: 2, max: 5 }
+        steps:
+          - type: llm
+            name: plan-step
+            model: claude-sonnet
+            input_tokens: 4500
+            output_tokens: 250
+          - type: tool
+            name: call-api
+            latency_ms: 700
+            retries: 2
+            failure_rate: 0.05
+
+  - type: llm
+    name: guardrail-check
+    model: gpt-4o-mini
+    input_tokens: 900
+    output_tokens: 30

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowcast"
+version = "0.1.0"
+description = "Forecast the cost and latency of an AI workflow before you deploy it."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Devji", email = "dev@dwayo.ai" }]
+requires-python = ">=3.9"
+dependencies = ["pyyaml>=6"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Quality Assurance",
+]
+keywords = ["llm", "cost", "latency", "forecast", "agents", "workflow"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+tokens = ["tiktoken"]  # exact prompt token counts for `flowcast scan`
+
+[project.urls]
+Homepage = "https://dwayo.ai/engineering-resources/"
+Repository = "https://github.com/dwayo-ai/flowcast"
+Issues = "https://github.com/dwayo-ai/flowcast/issues"
+
+[project.scripts]
+flowcast = "flowcast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flowcast = ["prices.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
