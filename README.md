@@ -142,7 +142,7 @@ pytest
 - [AI Production Readiness Audit](https://dwayo.ai/services/ai-readiness-assessment/): scope and cost of getting a workflow production-ready.
 - [LLMOps and AgentOps](https://dwayo.ai/services/llmops/): monitoring, evaluation and cost control once the workflow is live.
 
-If your forecast shows a workflow won't fit its budget or latency target and you'd like a second pair of eyes, [get in touch](https://dwayo.ai/contact/).
+If your forecast shows a workflow won't fit its budget or latency target, send us the spec and we'll tell you how we would bring cost or latency under budget. See the [flowcast page](https://dwayo.ai/engineering-resources/flowcast/) or [book a call](https://meetings-na2.hubspot.com/devji/ai-discovery).
 
 ## License
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flowcast-ai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Forecast the cost and latency of an AI workflow before you deploy it."
 readme = "README.md"
 license = { text = "MIT" }
@@ -23,7 +23,7 @@ dev = ["pytest>=7"]
 tokens = ["tiktoken"]  # exact prompt token counts for `flowcast scan`
 
 [project.urls]
-Homepage = "https://dwayo.ai/engineering-resources/"
+Homepage = "https://dwayo.ai/engineering-resources/flowcast/"
 Repository = "https://github.com/dwayo-ai/flowcast"
 Issues = "https://github.com/dwayo-ai/flowcast/issues"
 
