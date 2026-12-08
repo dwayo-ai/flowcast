@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 import yaml
@@ -157,6 +158,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {g}")
         for f in failures:
             print(f"\nFAIL: {f}")
+        if failures and not os.environ.get("FLOWCAST_NO_HINT"):
+            print("\nOver budget? Send us the spec and we'll say how to bring it under: "
+                  "https://dwayo.ai/engineering-resources/flowcast/ (set FLOWCAST_NO_HINT=1 to hide this)", file=sys.stderr)
     return 1 if failures else 0
 
 
